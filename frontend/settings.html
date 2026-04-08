@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - MindCare Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            width: 100vw;
+            background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #222;
+        }
+        .settings-container {
+            width: 100vw;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 40px 0 0 0;
+            box-sizing: border-box;
+        }
+        .settings-card {
+            background: rgba(255,255,255,0.97);
+            border-radius: 18px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+            padding: 36px 32px;
+            width: 100%;
+            max-width: 480px;
+            margin-bottom: 32px;
+        }
+        .settings-card h2 {
+            color: #4A90E2;
+            margin-bottom: 18px;
+        }
+        .settings-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .settings-list li {
+            margin-bottom: 18px;
+            font-size: 17px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .settings-list label {
+            font-weight: 500;
+        }
+        .settings-list input[type="checkbox"] {
+            transform: scale(1.2);
+        }
+        .settings-list select {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid #bbb;
+            font-size: 15px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #4A90E2;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-container">
+        <a href="conversation-flow.html" class="back-link">&larr; Back to Conversation</a>
+        <div class="settings-card">
+            <h2>Settings</h2>
+            <ul class="settings-list">
+                <li>
+                    <label for="darkMode">Dark Mode</label>
+                    <input type="checkbox" id="darkMode">
+                </li>
+                <li>
+                    <label for="fontSize">Font Size</label>
+                    <select id="fontSize">
+                        <option value="small">Small</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </li>
+                <li>
+                    <label for="notifications">Enable Notifications</label>
+                    <input type="checkbox" id="notifications" checked>
+                </li>
+                <li>
+                    <label for="language">Language</label>
+                    <select id="language">
+                        <option value="en" selected>English</option>
+                        <option value="hi">Hindi</option>
+                        <option value="ta">Tamil</option>
+                        <option value="es">Spanish</option>
+                    </select>
+                </li>
+            </ul>
+        </div>
+        <div class="settings-card" style="max-width:600px;margin-bottom:32px;">
+            <h2 style="color:#4A90E2;margin-bottom:18px;">Personal Details</h2>
+            <form id="personalDetailsForm" style="display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;">
+                <div style="grid-column:1/2;">
+                    <label for="fullName" style="font-weight:500;margin-bottom:4px;display:block;">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" class="form-control" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid #bbb;">
+                </div>
+                <div style="grid-column:2/3;">
+                    <label for="email" style="font-weight:500;margin-bottom:4px;display:block;">Email</label>
+                    <input type="email" id="email" name="email" class="form-control" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid #bbb;">
+                </div>
+                <div style="grid-column:1/2;">
+                    <label for="mobile" style="font-weight:500;margin-bottom:4px;display:block;">Mobile Number</label>
+                    <input type="tel" id="mobile" name="mobile" class="form-control" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid #bbb;">
+                </div>
+                <div style="grid-column:2/3;">
+                    <label for="dob" style="font-weight:500;margin-bottom:4px;display:block;">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" class="form-control" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid #bbb;">
+                </div>
+                <div style="grid-column:1/2;">
+                    <label for="gender" style="font-weight:500;margin-bottom:4px;display:block;">Gender</label>
+                    <select id="gender" name="gender" class="form-control" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid #bbb;">
+                        <option value="">Select</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div style="grid-column:2/3;align-self:end;">
+                    <button type="submit" class="login-button" style="width:100%;margin-top:8px;">Save Details</button>
+                </div>
+            </form>
+        </div>
+        <div class="settings-card" style="max-width:600px;">
+            <h2 style="color:#4A90E2;margin-bottom:18px;">Emergency Contact</h2>
+            <form id="relativeDetailsForm" style="display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;">
+                <div style="grid-column:1/2;">
+                    <label for="relativeName" style="font-weight:500;margin-bottom:4px;display:block;">Contact Name</label>
+                    <input type="text" id="relativeName" name="relativeName" class="form-control" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid #bbb;">
+                </div>
+                <div style="grid-column:2/3;">
+                    <label for="relation" style="font-weight:500;margin-bottom:4px;display:block;">Relation</label>
+                    <select id="relation" name="relation" class="form-control" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid #bbb;">
+                        <option value="">Select</option>
+                        <option value="parent">Parent</option>
+                        <option value="spouse">Spouse</option>
+                        <option value="sibling">Sibling</option>
+                        <option value="friend">Friend</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div style="grid-column:1/2;">
+                    <label for="relativeContact" style="font-weight:500;margin-bottom:4px;display:block;">Contact Number</label>
+                    <input type="tel" id="relativeContact" name="relativeContact" class="form-control" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid #bbb;">
+                </div>
+                <div style="grid-column:2/3;align-self:end;">
+                    <button type="submit" class="login-button" style="width:100%;margin-top:8px;">Save Contact</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        // Example: Toggle dark mode
+        document.getElementById('darkMode').addEventListener('change', function() {
+            if (this.checked) {
+                document.body.style.background = '#222';
+                document.body.style.color = '#f8fafc';
+            } else {
+                document.body.style.background = 'linear-gradient(135deg, #e0c3fc, #8ec5fc)';
+                document.body.style.color = '#222';
+            }
+        });
+        // Example: Change font size
+        document.getElementById('fontSize').addEventListener('change', function() {
+            document.body.style.fontSize = this.value === 'small' ? '14px' : this.value === 'large' ? '20px' : '17px';
+        });
+    </script>
+</body>
+</html>

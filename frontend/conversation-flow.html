@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therapeutic Conversation Flow - MindCare Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+            color: #222;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .flow-container {
+            max-width: 500px;
+            margin: 60px auto;
+            background: rgba(255,255,255,0.95);
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+            padding: 36px 28px;
+        }
+        .flow-container h2 {
+            color: #4A90E2;
+            margin-bottom: 18px;
+        }
+        .conversation {
+            margin-bottom: 24px;
+        }
+        .conversation .message {
+            background: #f1f5fa;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .conversation .message.user {
+            background: #d1e7fd;
+            text-align: right;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        .input-area input {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #bbb;
+            font-size: 15px;
+        }
+        .input-area button {
+            padding: 10px 22px;
+            background: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .input-area button:hover {
+            background: #357ABD;
+        }
+        <!-- AI Chat Box Section -->
+        <div class="ai-chatbox" style="margin-bottom:32px;">
+            <h3 style="color:#4A90E2;margin-bottom:10px;">AI Chat Assistant</h3>
+            <div id="aiChatMessages" style="background:#f8fafc;border-radius:10px;min-height:80px;padding:14px 12px 8px 12px;margin-bottom:10px;max-height:180px;overflow-y:auto;"></div>
+            <div style="display:flex;gap:8px;">
+                <input type="text" id="aiChatInput" placeholder="Ask something..." style="flex:1;padding:8px 12px;border-radius:8px;border:1px solid #bbb;font-size:15px;">
+                <button onclick="sendAIMessage()" style="padding:8px 18px;background:#4A90E2;color:white;border:none;border-radius:8px;font-size:15px;cursor:pointer;">Send</button>
+            </div>
+        </div>
+        <!-- Live Consulting Section -->
+        <div class="live-consulting" style="background:#e6f7fa;border-radius:10px;padding:18px 16px;margin-bottom:28px;box-shadow:0 2px 8px rgba(74,144,226,0.07);">
+            <h3 style="color:#357ABD;margin-bottom:10px;">Live Consulting</h3>
+            <p style="color:#444;">Need to talk to a professional? <a href="mailto:consult@mindcarepro.com" style="color:#4A90E2;text-decoration:underline;">Click here to request a live session</a> or call <b>1800-123-456</b>.</p>
+        </div>
+    </style>
+</head>
+<body>
+    <div class="flow-container">
+        <!-- AI Chat Box Section -->
+        <div class="ai-chatbox" style="margin-bottom:32px;">
+            <h3 style="color:#4A90E2;margin-bottom:10px;">AI Chat Assistant</h3>
+            <div id="aiChatMessages" style="background:#f8fafc;border-radius:10px;min-height:80px;padding:14px 12px 8px 12px;margin-bottom:10px;max-height:180px;overflow-y:auto;"></div>
+            <div style="display:flex;gap:8px;">
+                <input type="text" id="aiChatInput" placeholder="Ask something..." style="flex:1;padding:8px 12px;border-radius:8px;border:1px solid #bbb;font-size:15px;">
+                <button onclick="sendAIMessage()" style="padding:8px 18px;background:#4A90E2;color:white;border:none;border-radius:8px;font-size:15px;cursor:pointer;">Send</button>
+            </div>
+        </div>
+        <!-- Live Consulting Section -->
+        <div class="live-consulting" style="background:#e6f7fa;border-radius:10px;padding:18px 16px;margin-bottom:28px;box-shadow:0 2px 8px rgba(74,144,226,0.07);">
+            <h3 style="color:#357ABD;margin-bottom:10px;">Live Consulting</h3>
+            <p style="color:#444;">Need to talk to a professional? <a href="mailto:consult@mindcarepro.com" style="color:#4A90E2;text-decoration:underline;">Click here to request a live session</a> or call <b>1800-123-456</b>.</p>
+        </div>
+        <div class="conversation" id="conversation">
+            <div class="message">Hello! How are you feeling today?</div>
+        </div>
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Type your response...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+    <div style="position: fixed; top: 24px; right: 32px; z-index: 1000;">
+        <a href="settings.html" title="Settings" style="display: flex; align-items: center; background: #f1f5fa; border-radius: 50%; width: 44px; height: 44px; justify-content: center; box-shadow: 0 2px 8px rgba(74,144,226,0.07); text-decoration: none;">
+            <svg width="24" height="24" fill="none" stroke="#4A90E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+        </a>
+    </div>
+    <script>
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const conversation = document.getElementById('conversation');
+            const userText = input.value.trim();
+            if (!userText) return;
+            // Display user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.textContent = userText;
+            conversation.appendChild(userMsg);
+            input.value = '';
+            // Simulate therapeutic bot reply
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'message';
+                botMsg.textContent = getTherapeuticReply(userText);
+                conversation.appendChild(botMsg);
+                conversation.scrollTop = conversation.scrollHeight;
+            }, 900);
+        }
+        function getTherapeuticReply(userText) {
+            // Simple static flow for demonstration
+            if (/sad|down|unhappy|depressed/i.test(userText)) {
+                return "I'm sorry you're feeling this way. Would you like to talk more about what's troubling you?";
+            }
+            if (/happy|good|great|fine|well/i.test(userText)) {
+                return "That's wonderful to hear! What has been going well for you lately?";
+            }
+            if (/stress|anxious|worried|nervous/i.test(userText)) {
+                return "It sounds like you're experiencing some stress. Would you like some relaxation tips or to talk more about it?";
+            }
+            return "Thank you for sharing. Can you tell me more?";
+        }
+        // AI Chat Box Logic
+        function sendAIMessage() {
+            const input = document.getElementById('aiChatInput');
+            const messages = document.getElementById('aiChatMessages');
+            const userText = input.value.trim();
+            if (!userText) return;
+            // Display user message
+            const userMsg = document.createElement('div');
+            userMsg.style.textAlign = 'right';
+            userMsg.style.margin = '6px 0';
+            userMsg.innerHTML = '<b>You:</b> ' + userText;
+            messages.appendChild(userMsg);
+            input.value = '';
+            // Simulate AI reply
+            setTimeout(() => {
+                const aiMsg = document.createElement('div');
+                aiMsg.style.textAlign = 'left';
+                aiMsg.style.margin = '6px 0';
+                aiMsg.innerHTML = '<b>AI:</b> ' + getAIReply(userText);
+                messages.appendChild(aiMsg);
+                messages.scrollTop = messages.scrollHeight;
+            }, 900);
+        }
+        function getAIReply(userText) {
+            // Simple static AI-like responses
+            if (/help|support|talk|consult/i.test(userText)) {
+                return "I'm here to support you. Would you like to connect with a live consultant?";
+            }
+            if (/stress|anxiety|depressed|sad/i.test(userText)) {
+                return "I'm sorry you're feeling this way. Remember, you're not alone. Would you like some relaxation tips or to talk to a professional?";
+            }
+            if (/happy|good|better|improve/i.test(userText)) {
+                return "That's great to hear! Keep focusing on the positive moments. Is there anything else you'd like to share?";
+            }
+            return "Thank you for sharing. How can I assist you further?";
+        }
+    </script>
+</body>
+</html>
